@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetSafe Collar — baixe o aplicativo</title>
+  <meta name="description" content="Acompanhe a localização do seu pet em tempo real, com identificação por QR Code, histórico de rotas e alertas.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .hero {
+      background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 56px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 { font-size: clamp(34px, 6vw, 48px); line-height: 1.1; margin: 16px 0 12px; }
+    .hero p { font-size: 18px; opacity: .9; margin: 0 0 28px; max-width: 440px; }
+    .hero .logo { display: none; width: 72px; height: 72px; border-radius: 18px; background: #fff; }
+    .hero .btn-primary { background: #fff; color: var(--primary); border-color: #fff; max-width: 320px; }
+    .hero .btn-primary:hover { background: var(--primary-light); }
+    .hero .meta { font-size: 13px; opacity: .8; margin-top: 10px; }
+    .hero-img { width: 100%; max-width: 360px; justify-self: center; border-radius: 28px; box-shadow: 0 24px 48px rgba(0,0,0,.25); }
+
+    section { padding: 48px 0 0; }
+    h2 { font-size: 24px; margin: 0 0 20px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .feature { display: flex; gap: 14px; align-items: flex-start; }
+    .feature .ic {
+      flex: none; width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary-light); display: grid; place-items: center; font-size: 20px;
+    }
+    .feature h3 { font-size: 15px; margin: 2px 0 2px; }
+    .feature p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+
+    .steps { margin: 0; padding-left: 20px; }
+    .steps li { margin: 6px 0; }
+
+    .qr-grid { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+    .qr-grid img { width: 200px; height: 200px; border-radius: 14px; border: 1px solid #EEE; }
+    .qr-grid .btn { max-width: 280px; }
+
+    .screens { width: 100%; max-width: 760px; margin: 0 auto; border-radius: var(--radius); display: block; }
+
+    @media (max-width: 720px) {
+      .hero { padding: 40px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-img { display: none; }
+      .hero .logo { display: block; }
+      .qr-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <img class="logo" src="assets/logo.png" alt="Logo PetSafe Collar">
+        <h1>PetSafe Collar</h1>
+        <p>Acompanhe a localização do seu pet em tempo real, de forma simples e segura.</p>
+        <a class="btn btn-primary" href="petsafe-collar.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Baixar APK para Android
+        </a>
+        <div class="meta">Versão 1.0.0 · 51,6 MB · Android 5.0 ou superior</div>
+      </div>
+      <img class="hero-img" src="assets/logo.png" alt="">
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Funcionalidades</h2>
+      <div class="features">
+        <div class="card feature"><div class="ic">📍</div><div><h3>Localização em tempo real</h3><p>Veja onde seu pet está agora no mapa.</p></div></div>
+        <div class="card feature"><div class="ic">🐾</div><div><h3>Identificação por QR Code</h3><p>Quem encontrar o pet escaneia a coleira e fala com você.</p></div></div>
+        <div class="card feature"><div class="ic">🗺️</div><div><h3>Histórico de rotas</h3><p>Por onde seu pet passou ao longo do dia.</p></div></div>
+        <div class="card feature"><div class="ic">🔔</div><div><h3>Alertas de segurança</h3><p>Aviso quando o pet sai da área segura.</p></div></div>
+        <div class="card feature"><div class="ic">🔋</div><div><h3>Bateria da coleira</h3><p>Acompanhe o nível de carga e receba aviso de bateria baixa.</p></div></div>
+        <div class="card feature"><div class="ic">👤</div><div><h3>Cadastro do pet e do tutor</h3><p>Todas as informações do animal em um só lugar.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Telas do aplicativo</h2>
+      <img class="screens card" style="padding:0" src="assets/telas.jpg" alt="Telas do aplicativo: início, mapa, perfil do pet, histórico, QR Code, alertas e configurações" loading="lazy">
+    </section>
+
+    <section>
+      <h2>Como instalar</h2>
+      <div class="card">
+        <ol class="steps">
+          <li>Toque em <strong>Baixar APK para Android</strong> pelo celular.</li>
+          <li>Abra o arquivo <code>petsafe-collar.apk</code> baixado.</li>
+          <li>Se o Android pedir, permita a instalação de <strong>fontes desconhecidas</strong> para o navegador.</li>
+          <li>Toque em <strong>Instalar</strong> e abra o PetSafe Collar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Teste o QR Code da coleira</h2>
+      <div class="card qr-grid">
+        <img src="assets/qr-thor.png" alt="QR Code da coleira do Thor">
+        <div>
+          <p style="margin-top:0">Este é o QR Code da coleira do <strong>Thor</strong>, o pet de demonstração. Aponte a câmera do celular para ver a página que aparece para quem encontra um pet perdido.</p>
+          <a class="btn btn-outline" href="pet/thor/">Abrir página do Thor</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PetSafe Collar · Projeto de TCC
+  </footer>
+</body>
+</html>
