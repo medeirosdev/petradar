@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart' as ll;
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../services/app_state.dart';
+import '../services/tile_cache.dart';
 import '../theme/app_theme.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -146,6 +147,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               children: [
                                 TileLayer(
                                   urlTemplate: mapTileUrl,
+                                  tileProvider: CachedTileProvider(),
                                   subdomains: mapTileSubdomains,
                                   userAgentPackageName:
                                       'com.petsafe.petsafe_collar',

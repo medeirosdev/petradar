@@ -10,7 +10,7 @@ class DevicesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final pet = state.pet;
-    final online = state.currentPosition != null;
+    final online = state.collarConnected;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Dispositivos')),
@@ -54,7 +54,9 @@ class DevicesScreen extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              online ? 'Conectada' : 'Desconectada',
+                              online
+                                  ? 'Conectada · ${state.collarSatellites} satélites'
+                                  : 'Desconectada',
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
                                 fontSize: 12,
@@ -94,7 +96,7 @@ class DevicesScreen extends StatelessWidget {
                 children: [
                   _Row('Modelo', 'PetSafe Collar v1'),
                   const Divider(),
-                  _Row('Conectividade', 'GPS + Bluetooth'),
+                  _Row('Conectividade', 'GPS + Wi-Fi'),
                   const Divider(),
                   _Row('Resistência à água', 'IP67'),
                   const Divider(),

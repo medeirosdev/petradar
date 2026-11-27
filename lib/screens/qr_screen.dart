@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -11,12 +10,8 @@ class QrScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pet = context.watch<AppState>().pet;
-    final data = jsonEncode({
-      'pet': pet.name,
-      'raca': pet.breed,
-      'tutor': pet.ownerName,
-      'contato': pet.ownerPhone,
-    });
+    // Página pública do pet (demonstração): https://medeirosdev.github.io/petradar/
+    const data = 'https://medeirosdev.github.io/petradar/pet/thor/';
 
     return Scaffold(
       appBar: AppBar(

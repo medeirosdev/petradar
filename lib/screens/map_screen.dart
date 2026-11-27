@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' as ll;
 import 'package:provider/provider.dart';
 import '../services/app_state.dart';
+import '../services/tile_cache.dart';
 import '../theme/app_theme.dart';
 import 'devices_screen.dart';
 import 'history_screen.dart';
@@ -44,6 +45,7 @@ class _MapScreenState extends State<MapScreen> {
             children: [
               TileLayer(
                 urlTemplate: mapTileUrl,
+                tileProvider: CachedTileProvider(),
                 subdomains: mapTileSubdomains,
                 userAgentPackageName: 'com.petsafe.petsafe_collar',
               ),

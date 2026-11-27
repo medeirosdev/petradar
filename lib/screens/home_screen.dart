@@ -4,6 +4,7 @@ import 'package:latlong2/latlong.dart' as ll;
 import 'package:provider/provider.dart';
 import '../services/app_state.dart';
 import '../services/local_store.dart';
+import '../services/tile_cache.dart';
 import '../theme/app_theme.dart';
 import 'alerts_screen.dart';
 import 'map_screen.dart';
@@ -179,6 +180,7 @@ class HomeScreen extends StatelessWidget {
                                   children: [
                                     TileLayer(
                                       urlTemplate: mapTileUrl,
+                                      tileProvider: CachedTileProvider(),
                                       subdomains: mapTileSubdomains,
                                       userAgentPackageName:
                                           'com.petsafe.petsafe_collar',
