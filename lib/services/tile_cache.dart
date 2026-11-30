@@ -35,12 +35,18 @@ class TileCache {
     if (_dir != null) return _dir!;
     String base;
     try {
-      base = await _channel.invokeMethod<String>('filesDir') ??
+      base =
+          await _channel.invokeMethod<String>('filesDir') ??
           Directory.systemTemp.path;
     } catch (_) {
       base = Directory.systemTemp.path;
     }
-    _dir = await Directory('$base/map_tiles').create(recursive: true);
+    // Cache antigo (CARTO) tinha imagens "API KEY REQUIRED": apaga
+    final old = Directory('$base/map_tiles');
+    if (await old.exists()) {
+      await old.delete(recursive: true).catchError((_) => old);
+    }
+    _dir = await Directory('$base/map_tiles_osm').create(recursive: true);
     return _dir!;
   }
 
@@ -50,9 +56,7 @@ class TileCache {
   }
 
   String _url(int z, int x, int y) {
-    final s = mapTileSubdomains[(x + y) % mapTileSubdomains.length];
     return mapTileUrl
-        .replaceAll('{s}', s)
         .replaceAll('{z}', '$z')
         .replaceAll('{x}', '$x')
         .replaceAll('{y}', '$y')
@@ -64,7 +68,8 @@ class TileCache {
       final req = await _client.getUrl(Uri.parse(url));
       req.headers.set(HttpHeaders.userAgentHeader, _userAgent);
       final res = await req.close().timeout(const Duration(seconds: 10));
-      if (res.statusCode != 200) return null;
+      final type = res.headers.contentType?.primaryType;
+      if (res.statusCode != 200 || type != 'image') return null;
       return await consolidateHttpClientResponseBytes(res);
     } catch (_) {
       return null;
@@ -84,8 +89,10 @@ class TileCache {
     return bytes;
   }
 
-  /// Baixa a região em volta do pet (raio ~1,5 km, zoom 12 a 17) para o
+  /// Baixa a região em volta do pet (raio ~1 km, zoom 12 a 16) para o
   /// mapa funcionar depois sem internet. Só roda quando há internet.
+  /// (A política do OpenStreetMap não permite baixar áreas grandes nem
+  /// zoom 17+ antecipadamente; esses ficam salvos conforme são vistos.)
   Future<void> prefetchAround(double lat, double lng) async {
     if (_prefetching) return;
 
@@ -105,12 +112,12 @@ class TileCache {
     _prefetching = true;
     _lastPrefetchTry = DateTime.now();
     try {
-      const radiusKm = 1.5;
+      const radiusKm = 1.0;
       final dLat = radiusKm / 111.0;
       final dLng = radiusKm / (111.0 * math.cos(lat * math.pi / 180));
 
       final jobs = <List<int>>[];
-      for (var z = 12; z <= 17; z++) {
+      for (var z = 12; z <= 16; z++) {
         final x1 = _lngToX(lng - dLng, z), x2 = _lngToX(lng + dLng, z);
         final y1 = _latToY(lat + dLat, z), y2 = _latToY(lat - dLat, z);
         for (var x = x1; x <= x2; x++) {
@@ -193,10 +200,7 @@ class _CachedTileImage extends ImageProvider<_CachedTileImage> {
     _CachedTileImage key,
     ImageDecoderCallback decode,
   ) {
-    return MultiFrameImageStreamCompleter(
-      codec: _load(decode),
-      scale: 1,
-    );
+    return MultiFrameImageStreamCompleter(codec: _load(decode), scale: 1);
   }
 
   Future<ui.Codec> _load(ImageDecoderCallback decode) async {

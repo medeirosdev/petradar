@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-const mapTileUrl =
-    'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-const mapTileSubdomains = ['a', 'b', 'c', 'd'];
+// OpenStreetMap: gratuito e sem chave (o CARTO passou a exigir API key).
+const mapTileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const mapTileSubdomains = <String>[];
 
 class AppColors {
   static const primary = Color(0xFF6C4CE0);

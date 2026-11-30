@@ -18,6 +18,7 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   final _mapController = MapController();
+  bool _centeredOnPet = false;
 
   String _timeAgo(DateTime? time) {
     if (time == null) return '--';
@@ -35,6 +36,14 @@ class _MapScreenState extends State<MapScreen> {
     final center = pos != null
         ? ll.LatLng(pos.latitude, pos.longitude)
         : const ll.LatLng(-23.5505, -46.6333);
+
+    // Quando a primeira localização chega, centraliza o mapa no pet
+    if (pos != null && !_centeredOnPet) {
+      _centeredOnPet = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _mapController.move(center, 16);
+      });
+    }
 
     return Scaffold(
       body: Stack(
@@ -176,6 +185,24 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+          Positioned(
+            left: 12,
+            bottom: pos != null ? 240 : 40,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.85),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: const Text(
+                '© OpenStreetMap',
+                style: TextStyle(
+                  fontSize: 10.5,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
           ),

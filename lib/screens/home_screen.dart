@@ -185,6 +185,9 @@ class HomeScreen extends StatelessWidget {
                                       userAgentPackageName:
                                           'com.petsafe.petsafe_collar',
                                     ),
+                                    const SimpleAttributionWidget(
+                                      source: Text('OpenStreetMap'),
+                                    ),
                                     CircleLayer(
                                       circles: [
                                         CircleMarker(

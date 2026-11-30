@@ -152,6 +152,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   userAgentPackageName:
                                       'com.petsafe.petsafe_collar',
                                 ),
+                                const SimpleAttributionWidget(
+                                  source: Text('OpenStreetMap'),
+                                ),
                                 PolylineLayer(
                                   polylines: [
                                     Polyline(
