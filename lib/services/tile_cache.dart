@@ -25,6 +25,9 @@ class TileCache {
   final HttpClient _client = HttpClient()
     ..connectionTimeout = const Duration(seconds: 6);
 
+  /// false quando o último download do mapa falhou (sem internet).
+  final ValueNotifier<bool> online = ValueNotifier(true);
+
   Directory? _dir;
   bool _prefetching = false;
   double? _prefetchLat;
@@ -64,6 +67,28 @@ class TileCache {
   }
 
   Future<Uint8List?> _download(String url) async {
+    final bytes = await _fetch(url);
+    online.value = bytes != null;
+    return bytes;
+  }
+
+  Future<Uint8List?> _fetch(String url) async {
+    // No Android o download sai pela rede que tem internet de verdade
+    // (dados móveis), mesmo conectado no Wi-Fi da coleira.
+    if (Platform.isAndroid) {
+      try {
+        return await _channel
+            .invokeMethod<Uint8List>('internetGet', {
+              'url': url,
+              'userAgent': _userAgent,
+            })
+            .timeout(const Duration(seconds: 15));
+      } on MissingPluginException {
+        // segue para o HttpClient abaixo
+      } catch (_) {
+        return null;
+      }
+    }
     try {
       final req = await _client.getUrl(Uri.parse(url));
       req.headers.set(HttpHeaders.userAgentHeader, _userAgent);

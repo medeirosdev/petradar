@@ -259,6 +259,41 @@ class _MapScreenState extends State<MapScreen> {
                 ),
               ),
             ),
+          // Aviso quando o mapa não consegue baixar (sem internet)
+          Positioned(
+            top: 175,
+            left: 16,
+            right: 16,
+            child: ValueListenableBuilder<bool>(
+              valueListenable: TileCache.instance.online,
+              builder: (context, online, _) => online
+                  ? const SizedBox.shrink()
+                  : Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.warning.withValues(alpha: 0.95),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.wifi_off, color: Colors.white, size: 20),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Mapa sem internet. Ligue os dados móveis; '
+                              'o que já foi salvo continua aparecendo.',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+            ),
+          ),
           if (pos == null)
             Positioned(
               top: 100,
